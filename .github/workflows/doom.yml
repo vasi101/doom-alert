@@ -1,0 +1,19 @@
+name: doom
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */5 * * *'
+concurrency: doom
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TG_USER: ${{ secrets.TG_USER }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install playwright@1.52.0
+      - run: npx playwright install --with-deps chromium
+      - run: node doom.mjs
