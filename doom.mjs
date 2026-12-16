@@ -9,6 +9,7 @@ async function movies(page, path) {
   await page.goto(SITE + path, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForTimeout(5000);
   const lines = (await page.innerText('body')).split('\n').map(s => s.trim()).filter(Boolean);
+  console.log('DEBUG', path, lines.length, JSON.stringify(lines.slice(0, 60)));
   // A title is the line just above "Language | Genre"
   const titles = lines.filter((l, i) => lines[i + 1]?.includes('|') && !l.includes('|'));
   return { titles: [...new Set(titles)], text: lines.join(' ') };
